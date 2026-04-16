@@ -1,0 +1,322 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0d10;
+    --paper: #f3f1ee;
+    --accent: #1b2a4a;
+    --accent-mid: #2e4472;
+    --accent-light: #d4daea;
+    --muted: #6b6870;
+    --rule: #ccc9c4;
+    --card-bg: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #edeae4;
+      --paper: #0d0d11;
+      --accent: #7a9fd4;
+      --accent-mid: #4d6fa8;
+      --accent-light: #1a2236;
+      --muted: #8a8790;
+      --rule: #22202a;
+      --card-bg: #141318;
+    }
+  }
+
+  .page { font-family: 'IBM Plex Sans', sans-serif; background: var(--paper); color: var(--ink); }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 2.5rem; border-bottom: 1px solid var(--rule);
+    position: sticky; top: 0; background: var(--paper); z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.35rem; letter-spacing: 0.01em;
+    color: var(--ink); font-style: italic;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent-mid); }
+
+  .hero {
+    min-height: 78vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 5rem 2.5rem 3.5rem; border-bottom: 1px solid var(--rule); position: relative; overflow: hidden;
+  }
+  .hero-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg, transparent, transparent 79px, var(--rule) 79px, var(--rule) 80px);
+    opacity: 0.3;
+  }
+  .hero-rule {
+    position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+    background: var(--accent);
+  }
+  .hero-band {
+    font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 11vw, 9rem);
+    line-height: 0.92; letter-spacing: -0.01em; position: relative; font-weight: 600;
+  }
+  .hero-band em { font-style: italic; font-weight: 400; color: var(--accent-mid); }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 2.2vw, 1.4rem);
+    color: var(--muted); margin-top: 1.5rem; position: relative; max-width: 560px; line-height: 1.5;
+  }
+  .hero-meta {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--muted); margin-top: 1rem; position: relative;
+  }
+  .hero-actions { display: flex; gap: 1rem; margin-top: 2rem; position: relative; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.75rem 2rem; background: var(--accent); color: #f3f1ee; border: none; cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.82; }
+  .btn-secondary {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.75rem 2rem; background: transparent; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  section { padding: 4.5rem 2.5rem; border-bottom: 1px solid var(--rule); }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent-mid); margin-bottom: 2.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); max-width: 60px; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+  .about-photo { aspect-ratio: 3/4; background: var(--accent-light); position: relative; overflow: hidden; }
+  .about-photo-hatching {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(135deg, transparent, transparent 6px, rgba(30,40,70,0.06) 6px, rgba(30,40,70,0.06) 7px);
+  }
+  .photo-caption {
+    position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.07em; color: var(--accent-mid);
+    border-top: 1px solid var(--accent-light); padding-top: 0.5rem;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem; line-height: 1.2;
+    font-weight: 400; margin-bottom: 1.5rem; font-style: italic;
+  }
+  .about-text p { font-size: 0.92rem; line-height: 1.85; color: var(--muted); margin-bottom: 1rem; }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+  .members { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  .member { }
+  .member-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-style: italic; color: var(--ink); display: block; margin-bottom: 2px; }
+  .member-role { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+
+  .shows-intro { font-size: 0.9rem; line-height: 1.75; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; font-style: italic; font-family: 'Playfair Display', serif; }
+  .shows-list { display: flex; flex-direction: column; }
+  .show-row {
+    display: grid; grid-template-columns: 100px 1fr auto; gap: 1.5rem; align-items: center;
+    padding: 1.4rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .show-row:first-of-type { border-top: 1px solid var(--rule); }
+  .show-date { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--ink); }
+  .show-date span { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; font-weight: 400; letter-spacing: 0.1em; color: var(--muted); margin-top: 3px; text-transform: uppercase; }
+  .show-info h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 3px; }
+  .show-info p { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.05em; }
+  .show-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap;
+  }
+  .show-tag.free { border-color: var(--accent-mid); color: var(--accent-mid); }
+
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+  .news-card { background: var(--card-bg); border: 1px solid var(--rule); padding: 1.6rem; }
+  .news-card-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-mid); margin-bottom: 0.8rem;
+  }
+  .news-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; font-style: italic; line-height: 1.45; margin-bottom: 0.6rem; }
+  .news-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+  .news-card-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--muted); letter-spacing: 0.07em; }
+
+  .merch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+  .merch-item { cursor: pointer; }
+  .merch-img { aspect-ratio: 1; background: var(--accent-light); margin-bottom: 0.8rem; position: relative; overflow: hidden; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; }
+  .merch-item:hover .merch-img { opacity: 0.75; }
+  .merch-img-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: var(--accent); text-align: center; line-height: 1.4; opacity: 0.7; }
+  .merch-name { font-size: 0.88rem; font-weight: 500; margin-bottom: 3px; }
+  .merch-price { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+
+  footer {
+    padding: 2.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: var(--muted); }
+  .footer-links { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-copy { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .show-row { grid-template-columns: 80px 1fr; }
+    .show-tag { display: none; }
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 3rem 1.25rem; }
+    footer { padding: 2rem 1.25rem; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+  }
+</style>
+
+<div class="page">
+  <nav>
+    <div class="nav-logo">Shattering</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#shows">Shows</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#merch">Merch</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-lines"></div>
+    <div class="hero-rule"></div>
+    <div class="hero-band">Shat<em>ter</em>ing</div>
+    <div class="hero-tagline">Post-shoegaze from women who've lived enough to mean it.</div>
+    <div class="hero-meta">Indie Rock &nbsp;·&nbsp; Hard-Hitting &nbsp;·&nbsp; Est. 2024</div>
+    <div class="hero-actions">
+      <button class="btn-primary">Listen Now</button>
+      <button class="btn-secondary">Find Us Live</button>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-label">About</div>
+    <div class="about-grid">
+      <div class="about-photo">
+        <div class="about-photo-hatching"></div>
+        <div class="photo-caption">Four women. Years away. One return.</div>
+      </div>
+      <div class="about-text">
+        <h2>We came back because we couldn't stay away.</h2>
+        <p>Shattering is four women who found their way back to each other and to music after years spent building careers, raising families, and navigating the particular weight of adult life. The band didn't so much form as <strong>reform</strong> — out of old love for sound and a need to make something that couldn't be made when they were younger.</p>
+        <p>The music is <strong>post-shoegaze indie rock</strong> — loud where it needs to be, patient where it doesn't. Walls of guitar that collapse into something quieter and stranger. Lyrics that don't soften the edges. Influences that stretch from Slowdive and My Bloody Valentine to PJ Harvey and Kristin Hersh.</p>
+        <p>They play locally, without pretension, for audiences who listen carefully.</p>
+        <div class="members">
+          <div class="member"><span class="member-name">Lydia Marsh</span><span class="member-role">vocals / guitar</span></div>
+          <div class="member"><span class="member-name">Priya Senthil</span><span class="member-role">lead guitar</span></div>
+          <div class="member"><span class="member-name">Clare Okafor</span><span class="member-role">bass</span></div>
+          <div class="member"><span class="member-name">Ruth Halvorsen</span><span class="member-role">drums</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shows">
+    <div class="section-label">Shows</div>
+    <p class="shows-intro">We play close to home, in rooms that feel right. All shows are free — just show up.</p>
+    <div class="shows-list">
+      <div class="show-row">
+        <div class="show-date">19<span>Apr 2025</span></div>
+        <div class="show-info"><h3>The Moth & Lantern</h3><p>Local Venue &nbsp;·&nbsp; w/ Pale Heron</p></div>
+        <div class="show-tag free">Free</div>
+      </div>
+      <div class="show-row">
+        <div class="show-date">10<span>May 2025</span></div>
+        <div class="show-info"><h3>Eastside Library Courtyard</h3><p>Community Series &nbsp;·&nbsp; All Ages</p></div>
+        <div class="show-tag free">Free</div>
+      </div>
+      <div class="show-row">
+        <div class="show-date">24<span>May 2025</span></div>
+        <div class="show-info"><h3>Black Water Records</h3><p>In-store Performance &nbsp;·&nbsp; 7pm</p></div>
+        <div class="show-tag free">Free</div>
+      </div>
+      <div class="show-row">
+        <div class="show-date">07<span>Jun 2025</span></div>
+        <div class="show-info"><h3>Hartwell Brewing</h3><p>Monthly Showcase &nbsp;·&nbsp; w/ The Drift</p></div>
+        <div class="show-tag free">Free</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="section-label">News</div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-card-tag">Release</div>
+        <h3>"Hollow Season" — debut EP out now</h3>
+        <p>Three songs recorded in a friend's basement over two weekends in January. Raw, loud, and exactly what we wanted.</p>
+        <div class="news-card-date">Mar 3, 2025</div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-tag">Interview</div>
+        <h3>We spoke with The Quietus about returning to music later</h3>
+        <p>A conversation about time, loss, academic life, and what shoegaze still means to four women in their forties.</p>
+        <div class="news-card-date">Feb 19, 2025</div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-tag">Note</div>
+        <h3>Why we kept the name</h3>
+        <p>We almost called it something safer. A short piece from Lydia on why "Shattering" is the only word that fits what this music does to us.</p>
+        <div class="news-card-date">Jan 28, 2025</div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-tag">Show</div>
+        <h3>First gig in twelve years — we survived</h3>
+        <p>We played the Moth & Lantern in February and didn't fall apart. Our hands remembered. Thank you to everyone who came.</p>
+        <div class="news-card-date">Jan 10, 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="merch">
+    <div class="section-label">Merch</div>
+    <div class="merch-grid">
+      <div class="merch-item">
+        <div class="merch-img" style="background: #1b2a4a;">
+          <div class="merch-img-text" style="color:#d4daea;">Hollow<br>Season<br><span style="font-size:0.75rem; font-family:'IBM Plex Mono',monospace; letter-spacing:0.1em; font-style:normal;">EP</span></div>
+        </div>
+        <div class="merch-name">Hollow Season — Digital EP</div>
+        <div class="merch-price">Name your price</div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img" style="background: #0d0d11;">
+          <div class="merch-img-text" style="color:#7a9fd4; opacity:0.9; font-size:1.3rem;">Shattering</div>
+        </div>
+        <div class="merch-name">Band Tee — Black</div>
+        <div class="merch-price">$24.00</div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img" style="background: #d4daea;">
+          <div class="merch-img-text" style="color:#1b2a4a; opacity:0.6; font-size:0.85rem; font-family:'IBM Plex Mono',monospace; font-style:normal; letter-spacing:0.1em; text-transform:uppercase;">Tote</div>
+        </div>
+        <div class="merch-name">Canvas Tote — Slate</div>
+        <div class="merch-price">$18.00</div>
+      </div>
+      <div class="merch-item">
+        <div class="merch-img" style="background: #1e2535;">
+          <div class="merch-img-text" style="color:#8fa8cc; font-size:0.85rem; opacity:0.85;">Hollow<br>Season<br>Cassette</div>
+        </div>
+        <div class="merch-name">Hollow Season — Cassette</div>
+        <div class="merch-price">$9.00</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Shattering</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Bandcamp</a>
+      <a href="#">Spotify</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 Shattering</div>
+  </footer>
+</div>
